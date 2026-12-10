@@ -182,10 +182,10 @@ Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim),
 
 ---
 
-## C# / .NET (`roslyn.nvim` + `easy-dotnet.nvim`)
+## C# / .NET (`easy-dotnet.nvim`)
 
-- **LSP:** Microsoft Roslyn (`roslyn` via Mason) with full-solution analysis, inlay hints, code lenses, and Razor/CSHTML support.
-- **Formatter:** `csharpier` (auto-runs on save; 4-space default indentation for `.cs`, `.razor`, `.xml`/`.csproj`/`.props`).
+- **LSP:** Built-in Microsoft Roslyn (`easy_dotnet`) with Roslynator analyzers, full-solution analysis, inlay hints, code lenses, Razor/CSHTML support, enhanced file-rename on symbol rename, and automatic restart on Git branch changes.
+- **Formatter:** `csharpier` (auto-runs asynchronously after save; 4-space default indentation for `.cs`, `.razor`, `.xml`/`.csproj`/`.props`).
 - **Debugger:** `netcoredbg` (`coreclr`).
 - **Tests:** `neotest-vstest` (xUnit, NUnit, MSTest) + `easy-dotnet` test runner.
 
@@ -199,8 +199,9 @@ Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim),
 | `<leader>ns` | Normal | Manage user secrets (`:Dotnet secrets`) |
 | `<leader>nR` | Normal | Restore packages (`:Dotnet restore`) |
 | `<leader>nc` | Normal | Clean solution/project (`:Dotnet clean`) |
-| `<leader>nT` | Normal | Switch Roslyn active `.sln`/`.csproj` target (`:Roslyn target`) |
-| `<leader>nL` | Normal | Restart Roslyn LSP (`:lsp restart roslyn`) |
+| `<leader>nu` | Normal | Remove unnecessary usings (`:Dotnet lsp fixusings`) |
+| `<leader>nT` | Normal | Select active `.sln` solution (`:Dotnet solution select`) |
+| `<leader>nL` | Normal | Restart Roslyn LSP (`:lsp restart easy_dotnet`) |
 
 ---
 
@@ -312,8 +313,7 @@ Runs the Antigravity CLI (`agy`) in a persistent right-hand split, passes Neovim
 | `:TSInstallDefaults` | Install all configured C#, TypeScript, and web Treesitter parsers |
 | `:TSUpdate` | Update installed Treesitter parsers |
 | `:ConformInfo` | Show configured and active formatters for the current buffer |
-| `:lsp restart [name]` / `:lsp log` | Restart LSP servers (e.g. `:lsp restart roslyn`) or open LSP logs |
+| `:lsp restart [name]` / `:lsp log` | Restart LSP servers (e.g. `:lsp restart easy_dotnet`) or open LSP logs |
 | `:checkhealth vim.lsp` | Inspect attached LSP servers and health |
-| `:Roslyn target` | Switch C# solution/project target |
 | `:Dotnet` / `:Dotnet _server update` | Open `easy-dotnet` menu or update the `EasyDotnet` server tool |
 | `:checkhealth` | Run full Neovim and plugin health checks |

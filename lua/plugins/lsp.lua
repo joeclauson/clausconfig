@@ -3,10 +3,6 @@ return {
     "mason-org/mason.nvim",
     cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUpdate", "MasonLog" },
     opts = {
-      registries = {
-        "github:mason-org/mason-registry",
-        "github:Crashdummyy/mason-registry", -- Required for Microsoft Roslyn LSP
-      },
       ui = {
         border = "rounded",
       },
@@ -19,8 +15,7 @@ return {
     dependencies = { "mason-org/mason.nvim" },
     opts = {
       ensure_installed = {
-        -- C# / .NET
-        "roslyn",
+        -- C# / .NET (Roslyn LSP is managed by easy-dotnet.nvim)
         "csharpier",
         "netcoredbg",
         -- TypeScript / JS / Web
