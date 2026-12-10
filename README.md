@@ -23,11 +23,11 @@ Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim),
 1. Back up any existing Neovim config and clone this repository:
    - **Windows (PowerShell):**
      ```powershell
-     git clone <repo-url> "$env:LOCALAPPDATA\nvim"
+     git clone https://github.com/joeclauson/clausconfig.git "$env:LOCALAPPDATA\nvim"
      ```
    - **macOS / Linux:**
      ```bash
-     git clone <repo-url> ~/.config/nvim
+     git clone https://github.com/joeclauson/clausconfig.git ~/.config/nvim
      ```
 2. Launch Neovim (`nvim`) so `lazy.nvim` installs all plugins automatically.
 3. Install language servers, formatters, debuggers, and `tree-sitter-cli`:
