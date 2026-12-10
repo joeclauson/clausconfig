@@ -1,6 +1,6 @@
 # Neovim Configuration (C# / .NET & TypeScript)
 
-Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim), native `vim.lsp.config`, `blink.cmp`, `snacks.nvim`, `conform.nvim`, `nvim-dap`, `neotest`, and `sidekick.nvim` (for Antigravity `agy`).
+Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim), `github_dark_colorblind` (deuteranopia/protanopia-friendly dark theme), native `vim.lsp.config`, `blink.cmp`, `snacks.nvim`, `conform.nvim`, `nvim-dap`, `neotest`, and `sidekick.nvim` (for Antigravity `agy`).
 
 - **Leader key:** `<Space>`
 - **Local leader:** `\`
@@ -178,6 +178,7 @@ Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim),
 | `<leader>uf` | Normal | Toggle format on save |
 | `<leader>uw` | Normal | Toggle word wrap |
 | `<leader>un` | Normal | Show notification history |
+| `<leader>uC` | Normal | Pick colorscheme |
 | `<leader>?` | Normal | Show buffer-local keymaps (`which-key`) |
 
 ---

@@ -1,26 +1,27 @@
 return {
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    "projekt0n/github-nvim-theme",
+    name = "github-theme",
+    lazy = false,
     priority = 1000,
-    opts = {
-      flavour = "mocha",
-      auto_integrations = true,
-      integrations = {
-        blink_cmp = true,
-        dap = true,
-        dap_ui = true,
-        gitsigns = true,
-        lsp_trouble = true,
-        neotest = true,
-        snacks = true,
-        treesitter = true,
-        which_key = true,
-      },
-    },
-    config = function(_, opts)
-      require("catppuccin").setup(opts)
-      vim.cmd.colorscheme("catppuccin")
+    config = function()
+      require("github-theme").setup({
+        options = {
+          styles = {
+            comments = "italic",
+            keywords = "bold",
+            types = "italic,bold",
+          },
+          darken = {
+            floats = true,
+            sidebars = {
+              enable = true,
+              list = { "qf", "Trouble", "neotest-summary" },
+            },
+          },
+        },
+      })
+      vim.cmd.colorscheme("github_dark_colorblind")
     end,
   },
 
@@ -99,6 +100,7 @@ return {
       -- Terminal & notifications
       { "<C-/>", function() Snacks.terminal() end, desc = "Toggle terminal", mode = { "n", "t" } },
       { "<leader>un", function() Snacks.notifier.show_history() end, desc = "Notification history" },
+      { "<leader>uC", function() Snacks.picker.colorschemes() end, desc = "Colorschemes" },
       { "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Next reference" },
       { "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Prev reference" },
     },

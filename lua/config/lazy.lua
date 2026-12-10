@@ -23,7 +23,7 @@ require("lazy").setup({
     version = false,
   },
   install = {
-    colorscheme = { "catppuccin", "habamax" },
+    colorscheme = { "github_dark_colorblind", "habamax" },
   },
   checker = {
     enabled = true,
