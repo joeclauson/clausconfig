@@ -148,7 +148,7 @@ return {
       preset = "helix",
       delay = 300,
       spec = {
-        { "<leader>a", group = "AI (Antigravity)" },
+        { "<leader>a", group = "AI" },
         { "<leader>b", group = "Buffers" },
         { "<leader>c", group = "Code / LSP" },
         { "<leader>d", group = "Debug" },

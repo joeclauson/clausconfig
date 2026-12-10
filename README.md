@@ -1,6 +1,6 @@
 # Neovim Configuration (C# / .NET & TypeScript)
 
-Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim), `github_dark_colorblind` (deuteranopia/protanopia-friendly dark theme), native `vim.lsp.config`, `blink.cmp`, `snacks.nvim`, `conform.nvim`, `nvim-dap`, `neotest`, and `sidekick.nvim` (for Antigravity `agy`).
+Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim), `github_dark_colorblind` (deuteranopia/protanopia-friendly dark theme), native `vim.lsp.config`, `blink.cmp`, `snacks.nvim`, `conform.nvim`, `nvim-dap`, `neotest`, and `sidekick.nvim` (for Antigravity `agy` or Cursor CLI).
 
 - **Leader key:** `<Space>`
 - **Local leader:** `\`
@@ -16,7 +16,7 @@ Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim),
 - **Git**, **ripgrep (`rg`)**, **fd**, and a **C compiler** (`gcc` or `clang`) for Treesitter parsers
 - **.NET SDK** (for C# / Roslyn / `easy-dotnet`) and **Node.js / npm** (for TypeScript / `vtsls` / ESLint / Prettier)
 - A **Nerd Font** configured in your terminal
-- *(Optional)* **Antigravity CLI (`agy`)** on `PATH` for `<leader>a*` AI sidebar commands
+- *(Optional)* **Antigravity CLI (`agy`)** or **Cursor CLI (`cursor-agent` / `agent`)** on `PATH` for `<leader>a*` AI sidebar commands
 
 ### Setup
 
@@ -259,26 +259,31 @@ Supports C# (`neotest-vstest`), Vitest (`neotest-vitest`), and Jest (`neotest-je
 
 ---
 
-## AI — Antigravity (`agy` via `sidekick.nvim`)
+## AI — Antigravity or Cursor (`sidekick.nvim`)
 
-Runs the Antigravity CLI (`agy`) in a persistent right-hand split, passes Neovim buffer/selection/diagnostic context, and automatically reloads buffers when `agy` edits files.
+Runs your selected AI CLI (**Antigravity `agy`** or **Cursor `cursor-agent`/`agent`**) in a persistent right-hand split, passes Neovim buffer/selection/diagnostic context, and automatically reloads buffers when the AI edits files.
+
+**Choosing your tool per machine (without modifying Git files):**
+1. Press **`<leader>as`** (or run `:AISelect`) to pick **Antigravity** or **Cursor** — your choice is saved locally in Neovim's state directory (`stdpath("state")/ai_tool.txt`) per machine.
+2. Or set the environment variable `NVIM_AI_TOOL=cursor` (e.g. at work) / `NVIM_AI_TOOL=antigravity` (at home).
+3. If neither is set, it auto-detects whichever CLI (`agy` or `cursor-agent`/`agent`) is installed on `PATH`.
 
 | Key | Mode | Description |
 | :--- | :--- | :--- |
-| `<leader>aa` or `<C-.>` | Normal (and Terminal/Insert/Visual for `<C-.>`) | Toggle Antigravity (`agy`) sidebar |
-| `<leader>at` | Normal, Visual | Send cursor position or visual selection (`{this}`) to `agy` |
-| `<leader>af` | Normal | Send current file (`{file}`) to `agy` |
-| `<leader>av` | Visual | Send visual selection (`{selection}`) to `agy` |
-| `<leader>ap` | Normal, Visual | Pick a prompt (`explain`, `fix`, `diagnostics`, `tests`, `review`, `optimize`, `document`, `changes`) and send to `agy` |
-| `<leader>as` | Normal | Select any installed AI CLI tool |
+| `<leader>aa` or `<C-.>` | Normal (and Terminal/Insert/Visual for `<C-.>`) | Toggle active AI sidebar |
+| `<leader>as` | Normal | Select active AI tool (**Antigravity** or **Cursor**, persisted per machine) |
+| `<leader>at` | Normal, Visual | Send cursor position or visual selection (`{this}`) |
+| `<leader>af` | Normal | Send current file (`{file}`) |
+| `<leader>av` | Visual | Send visual selection (`{selection}`) |
+| `<leader>ap` | Normal, Visual | Pick a prompt (`explain`, `fix`, `diagnostics`, `tests`, `review`, `optimize`, `document`, `changes`) |
 | `<leader>ad` | Normal | Close active AI CLI session |
 
-### Inside the Antigravity (`agy`) Terminal
+### Inside the AI Terminal
 
 - `<C-h>` — Jump back to your code window on the left
-- `<C-z>` — Return to previous window without hiding the `agy` sidebar
+- `<C-z>` — Return to previous window without hiding the AI sidebar
 - `<C-q>` — Enter Normal mode (press `q` or `<C-q>` again to hide)
-- `<C-.>` — Toggle/hide the `agy` sidebar
+- `<C-.>` — Toggle/hide the AI sidebar
 - `<C-p>` — Insert a prompt or context snippet directly
 - `<C-f>` / `<C-b>` — Open file / buffer picker to reference in chat
 
