@@ -200,7 +200,7 @@ Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim),
 | `<leader>nR` | Normal | Restore packages (`:Dotnet restore`) |
 | `<leader>nc` | Normal | Clean solution/project (`:Dotnet clean`) |
 | `<leader>nT` | Normal | Switch Roslyn active `.sln`/`.csproj` target (`:Roslyn target`) |
-| `<leader>nL` | Normal | Restart Roslyn LSP (`:Roslyn restart`) |
+| `<leader>nL` | Normal | Restart Roslyn LSP (`:lsp restart roslyn`) |
 
 ---
 
@@ -312,7 +312,8 @@ Runs the Antigravity CLI (`agy`) in a persistent right-hand split, passes Neovim
 | `:TSInstallDefaults` | Install all configured C#, TypeScript, and web Treesitter parsers |
 | `:TSUpdate` | Update installed Treesitter parsers |
 | `:ConformInfo` | Show configured and active formatters for the current buffer |
-| `:LspInfo` / `:checkhealth vim.lsp` | Inspect attached LSP servers and health |
-| `:Roslyn target` / `:Roslyn restart` | Switch C# solution/project target or restart Roslyn |
+| `:lsp restart [name]` / `:lsp log` | Restart LSP servers (e.g. `:lsp restart roslyn`) or open LSP logs |
+| `:checkhealth vim.lsp` | Inspect attached LSP servers and health |
+| `:Roslyn target` | Switch C# solution/project target |
 | `:Dotnet` / `:Dotnet _server update` | Open `easy-dotnet` menu or update the `EasyDotnet` server tool |
 | `:checkhealth` | Run full Neovim and plugin health checks |

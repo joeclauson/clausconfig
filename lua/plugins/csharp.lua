@@ -54,7 +54,7 @@ return {
     end,
     keys = {
       { "<leader>nT", "<cmd>Roslyn target<CR>", desc = ".NET: Switch Roslyn solution/project target" },
-      { "<leader>nL", "<cmd>Roslyn restart<CR>", desc = ".NET: Restart Roslyn LSP" },
+      { "<leader>nL", "<cmd>lsp restart roslyn<CR>", desc = ".NET: Restart Roslyn LSP" },
     },
   },
 
