@@ -1,0 +1,11 @@
+# Editor / OS junk
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local Neovim / Lua overrides
+.luarc.json
+.neoconf.json
+*.log
