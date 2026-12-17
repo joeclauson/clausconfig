@@ -16,7 +16,7 @@ return {
             floats = true,
             sidebars = {
               enable = true,
-              list = { "qf", "Trouble", "neotest-summary" },
+              list = { "qf", "Trouble", "neotest-summary", "gitsigns-blame" },
             },
           },
         },
@@ -97,8 +97,31 @@ return {
       -- Rename file (updates LSP imports where supported, e.g. vtsls)
       { "<leader>cR", function() Snacks.rename.rename_file() end, desc = "Rename file" },
 
-      -- Terminal & notifications
+      -- Terminal, Docker & notifications
       { "<C-/>", function() Snacks.terminal() end, desc = "Toggle terminal", mode = { "n", "t" } },
+      {
+        "<leader>D",
+        function()
+          if vim.fn.executable("lazydocker") == 0 then
+            vim.notify(
+              "lazydocker is not installed on PATH (e.g. winget install JesseDuffield.Lazydocker)",
+              vim.log.levels.WARN
+            )
+            return
+          end
+          Snacks.terminal.toggle("lazydocker", {
+            win = {
+              position = "float",
+              border = "rounded",
+              title = " LazyDocker ",
+              title_pos = "center",
+              width = 0.9,
+              height = 0.9,
+            },
+          })
+        end,
+        desc = "Toggle LazyDocker",
+      },
       { "<leader>un", function() Snacks.notifier.show_history() end, desc = "Notification history" },
       { "<leader>uC", function() Snacks.picker.colorschemes() end, desc = "Colorschemes" },
       { "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Next reference" },

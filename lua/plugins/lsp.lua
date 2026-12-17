@@ -28,6 +28,11 @@ return {
         "js-debug-adapter",
         "prettierd",
         "prettier",
+        -- Docker & YAML
+        "dockerfile-language-server",
+        "docker-compose-language-service",
+        "yaml-language-server",
+        "hadolint",
         -- Lua & Treesitter CLI
         "lua-language-server",
         "stylua",
@@ -164,6 +169,20 @@ return {
         },
       })
 
+      -- YAML with SchemaStore (excludes yaml.docker-compose so docker_compose_language_service handles Compose files)
+      vim.lsp.config("yamlls", {
+        filetypes = { "yaml", "yaml.gitlab", "yaml.helm-values" },
+        settings = {
+          yaml = {
+            schemaStore = {
+              enable = false,
+              url = "",
+            },
+            schemas = require("schemastore").yaml.schemas(),
+          },
+        },
+      })
+
       -- Lua
       vim.lsp.config("lua_ls", {
         settings = {
@@ -183,6 +202,9 @@ return {
           "jsonls",
           "html",
           "cssls",
+          "dockerls",
+          "docker_compose_language_service",
+          "yamlls",
           "lua_ls",
         },
         automatic_enable = true,

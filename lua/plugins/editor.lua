@@ -2,6 +2,37 @@ return {
   {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
+    keys = {
+      {
+        "<leader>gb",
+        function()
+          for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+            local buf = vim.api.nvim_win_get_buf(win)
+            local ft = vim.bo[buf].filetype
+            if ft == "gitsigns-blame" or ft == "gitsigns.blame" then
+              vim.api.nvim_win_close(win, true)
+              return
+            end
+          end
+          require("gitsigns").blame()
+        end,
+        desc = "Git: Toggle full file blame",
+      },
+      {
+        "<leader>ub",
+        function()
+          require("gitsigns").toggle_current_line_blame()
+          local ok, cfg = pcall(require, "gitsigns.config")
+          if ok and cfg.config then
+            vim.notify(
+              "Inline git blame " .. (cfg.config.current_line_blame and "enabled" or "disabled"),
+              vim.log.levels.INFO
+            )
+          end
+        end,
+        desc = "Toggle inline git blame",
+      },
+    },
     opts = {
       signs = {
         add = { text = "▎" },
@@ -11,6 +42,16 @@ return {
         changedelete = { text = "▎" },
         untracked = { text = "▎" },
       },
+      current_line_blame = true,
+      current_line_blame_opts = {
+        virt_text = true,
+        virt_text_pos = "eol",
+        delay = 300,
+        ignore_whitespace = false,
+        virt_text_priority = 100,
+        use_focus = true,
+      },
+      current_line_blame_formatter = "  <author>, <author_time:%R> · <summary>",
       on_attach = function(bufnr)
         local gs = package.loaded.gitsigns
         local map = function(mode, lhs, rhs, desc)

@@ -102,7 +102,7 @@ vim.diagnostic.config({
   },
 })
 
--- Recognize .NET project/solution XML files
+-- Recognize .NET project/solution XML files and Docker Compose files
 vim.filetype.add({
   extension = {
     csproj = "xml",
@@ -112,5 +112,15 @@ vim.filetype.add({
     slnx = "xml",
     razor = "razor",
     cshtml = "razor",
+  },
+  filename = {
+    ["docker-compose.yml"] = "yaml.docker-compose",
+    ["docker-compose.yaml"] = "yaml.docker-compose",
+    ["compose.yml"] = "yaml.docker-compose",
+    ["compose.yaml"] = "yaml.docker-compose",
+  },
+  pattern = {
+    [".*/docker%-compose%..*%.ya?ml"] = "yaml.docker-compose",
+    [".*/compose%..*%.ya?ml"] = "yaml.docker-compose",
   },
 })

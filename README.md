@@ -176,6 +176,7 @@ Standalone **Neovim 0.12+** configuration using `lazy.nvim` (no distro/LazyVim),
 | :--- | :--- | :--- |
 | `<leader>uh` | Normal | Toggle LSP inlay hints |
 | `<leader>uf` | Normal | Toggle format on save |
+| `<leader>ub` | Normal | Toggle inline git blame |
 | `<leader>uw` | Normal | Toggle word wrap |
 | `<leader>un` | Normal | Show notification history |
 | `<leader>uC` | Normal | Pick colorscheme |
@@ -289,7 +290,21 @@ Runs your selected AI CLI (**Antigravity `agy`** or **Cursor `cursor-agent`/`age
 
 ---
 
+## Docker
+
+- **LSPs:** `dockerls` (`Dockerfile` / `Containerfile`), `docker_compose_language_service` (`docker-compose*.yml` / `compose*.yaml`), and `yamlls` (with `SchemaStore.nvim` for other YAML files).
+- **Linter:** `hadolint` (runs automatically on `Dockerfile` via `nvim-lint` once installed with `:MasonToolsInstall`).
+- **Treesitter & Formatting:** `dockerfile` and `yaml` Treesitter highlighting/folding/indentation; Compose YAML files format with `prettierd` → `prettier`.
+
+| Key | Mode | Description |
+| :--- | :--- | :--- |
+| `<leader>D` | Normal | Toggle LazyDocker in a floating terminal (if `lazydocker` is installed) |
+
+---
+
 ## Git (`gitsigns.nvim` + `snacks.nvim`)
+
+> **Inline Git Blame:** Enabled by default — pausing on any line shows `<author>, <relative time> · <summary>` as virtual text at the end of the line (toggle with `<leader>ub`).
 
 | Key | Mode | Description |
 | :--- | :--- | :--- |
@@ -299,8 +314,10 @@ Runs your selected AI CLI (**Antigravity `agy`** or **Cursor `cursor-agent`/`age
 | `<leader>ghS` | Normal | Stage entire buffer |
 | `<leader>ghu` | Normal | Undo last staged hunk |
 | `<leader>ghp` | Normal | Preview hunk inline |
-| `<leader>ghb` | Normal | Show full git blame for current line |
+| `<leader>ghb` | Normal | Show full git blame popup for current line |
 | `<leader>ghd` | Normal | Diff current file |
+| `<leader>gb` | Normal | Toggle full-file git blame sidebar (`<CR>` to inspect commit, `q` to close) |
+| `<leader>ub` | Normal | Toggle inline current-line git blame |
 | `<leader>gg` | Normal | Open Lazygit (if `lazygit` is installed) |
 | `<leader>gs` | Normal | Git status picker |
 | `<leader>gl` | Normal | Git log picker |
